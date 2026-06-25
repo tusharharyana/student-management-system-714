@@ -1,24 +1,27 @@
 import { useState } from "react";
 
 function App() {
-  const [student, setStudent] = useState({});
+  const [students, setStudents] = useState([]);
 
-  const getStudent = async () => {
+  const getStudents = async () => {
     const response = await fetch("http://localhost:8080/student");
     const data = await response.json();
 
-    setStudent(data);
+    setStudents(data);
   };
 
   return (
     <div>
       <h1>Student mangement system</h1>
 
-      <h2>Id : {student.id}</h2>
-      <h2>Name : {student.name}</h2>
-      <h2>Course : {student.course}</h2>
+      {students.map((student) => (
+        <div key={student.id}>
+          <h2>Name : {student.name}</h2>
+          <h2>Course : {student.course}</h2>
+        </div>
+      ))}
 
-      <button onClick={getStudent}>Get student</button>
+      <button onClick={getStudents}>Get students</button>
     </div>
   );
 }
